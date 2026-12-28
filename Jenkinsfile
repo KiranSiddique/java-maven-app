@@ -2,18 +2,31 @@ pipeline {
   agent any
   stages {
     stage('Build') {
-      steps { echo 'building the application...' }
+      steps {
+        echo 'building the application...'
+      }
     }
     stage('Test') {
-      steps { echo 'testing the application...' }
+      steps {
+        echo 'testing the application...'
+        error("Forcing failure in test stage")
+      }
     }
     stage('Deploy') {
-      steps { echo 'deploying the application...' }
+      steps {
+        echo 'deploying the application...'
+      }
     }
   }
   post {
-    always { echo 'Pipeline finished' }
-    success { echo 'Pipeline succeeded' }
-    failure { echo 'Pipeline failed' }
+    always {
+      echo 'Pipeline finished'
+    }
+    success {
+      echo 'Pipeline succeeded'
+    }
+    failure {
+      echo 'Pipeline failed'
+    }
   }
 }
